@@ -1,14 +1,16 @@
 # Large Language Models (LLMs) – Theory and Fundamentals
 
-## Overview
+## About This Repository
 
-This repository documents the fundamental concepts and internal working mechanisms of Large Language Models (LLMs). It provides structured theoretical notes covering how language models process natural language, understand contextual relationships, and generate human-like text.
+I created this repository to understand how Large Language Models (LLMs) work internally, starting from the basics of Natural Language Processing (NLP).
 
-The documentation is organized into 10 core topics, following the complete LLM workflow from initial user input to final text generation.
+While learning LLMs, I explored how text is processed, converted into numerical representations, understood through Transformer architecture, and used to generate responses.
 
-The objective is to develop a strong foundation in Natural Language Processing (NLP), Transformer Architecture, and Generative AI.
+I have organized my learning into 10 theory modules. Each module covers one important concept in the LLM workflow, making it easier to learn, revise, and understand how the different components work together.
 
 ## Topics Covered
+
+This repository covers the following 10 core topics:
 
 1. Introduction to Large Language Models (LLMs)
 2. Input Processing and Tokenization
@@ -22,7 +24,11 @@ The objective is to develop a strong foundation in Natural Language Processing (
 10. Autoregressive Text Generation and Final Output
 
 ## Complete LLM Working Pipeline
-flowchart
+
+The diagram below illustrates the general workflow of an autoregressive Large Language Model during text generation.
+
+```mermaid
+flowchart TD
     A([User Input]) --> B[Tokenization]
     B --> C[Token IDs]
     C --> D[Token Embeddings]
@@ -30,79 +36,87 @@ flowchart
     E --> F[Transformer Blocks]
     F --> G[Contextual Representations]
     G --> H[LLM Head]
-    H --> I[Logits and Probabilities]
-    I --> J[Next Token Selection]
-    J --> K{Stop Generation?}
-    K -->|No| L[Append New Token]
-    L --> F
-    K -->|Yes| M[Final Generated Output]
+    H --> I[Logits]
+    I --> J[Probability Distribution]
+    J --> K[Next Token Selection]
+    K --> L{Stop Generation?}
+    L -->|No| M[Append New Token]
+    M --> F
+    L -->|Yes| N[Detokenization]
+    N --> O([Final Generated Output])
+```
 
-**Workflow:** Input → Tokenization → Numerical Representation → Transformer Processing → Probability Calculation → Next-Token Prediction → Repeated Generation → Final Output.
+### Workflow Explanation
 
+- **User Input:** The user provides a text prompt.
+- **Tokenization:** The input text is divided into smaller units called tokens.
+- **Token IDs:** Each token is converted into a numerical ID.
+- **Token Embeddings:** Token IDs are converted into numerical vectors.
+- **Positional Information:** Information about token positions is incorporated.
+- **Transformer Blocks:** The model processes relationships between tokens using attention and other neural network operations.
+- **Contextual Representations:** The model builds representations based on the surrounding context.
+- **LLM Head:** The final hidden representation is converted into vocabulary scores.
+- **Logits and Probability Distribution:** The model calculates scores and probabilities for possible next tokens.
+- **Next-Token Selection:** A token is selected based on the model's prediction and decoding strategy.
+- **Repeated Generation:** The process continues until a stopping condition is reached.
+- **Detokenization:** Generated token IDs are converted back into readable text.
+- **Final Output:** The generated response is presented to the user.
 
 ## Repository Structure
 
-
+```text
 llm-theory-and-fundamentals/
-|
-|-- README.md
-|
-|-- 01_LLM_Overview_and_Workflow.txt
-|-- 02_Input_and_Tokenization.txt
-|-- 03_Token_IDs_and_Vocabulary.txt
-|-- 04_Token_Embeddings.txt
-|-- 05_Positional_Information.txt
-|-- 06_Transformer_Blocks_and_Attention.txt
-|-- 07_Contextual_Representations.txt
-|-- 08_LLM_Head_and_Probabilities.txt
-|-- 09_Next_Token_Prediction_and_Decoding.txt
-|-- 10_Repetition_Output_and_Key_Revision.txt
-
+│
+├── README.md
+│
+├── 01_LLM_Overview_and_Workflow.txt
+├── 02_Input_and_Tokenization.txt
+├── 03_Token_IDs_and_Vocabulary.txt
+├── 04_Token_Embeddings.txt
+├── 05_Positional_Information.txt
+├── 06_Transformer_Blocks_and_Attention.txt
+├── 07_Contextual_Representations.txt
+├── 08_LLM_Head_and_Probabilities.txt
+├── 09_Next_Token_Prediction_and_Decoding.txt
+└── 10_Repetition_Output_and_Key_Revision.txt
+```
 
 ## Learning Objectives
 
+Through these notes, I aim to:
+
 - Understand the fundamentals and working principles of LLMs.
 - Learn how text is converted into tokens and numerical representations.
-- Understand embedding techniques and positional information.
-- Explore Transformer architecture and attention mechanisms.
+- Understand token embeddings and positional information.
+- Explore Transformer architecture and self-attention mechanisms.
 - Understand contextual representations and hidden states.
-- Learn how language models calculate logits and probabilities.
+- Learn how logits and probability distributions are calculated.
 - Understand next-token prediction and autoregressive generation.
-- Build a theoretical foundation for practical Generative AI development.
+- Build a strong theoretical foundation for practical Generative AI development.
 
-## Technologies for Further Exploration
+## Technologies and Tools for Further Learning
 
 - Python
+- NumPy
 - PyTorch
+- Google Colab
 - Hugging Face Transformers
 - Hugging Face Tokenizers
-- NumPy
-- Google Colab
 - LangChain
 
-## Future Learning Direction
-
-This theoretical foundation will support further exploration of:
-
-- Practical LLM Implementation
-- Transformer Models
-- BERT and GPT Architectures
-- Hugging Face Ecosystem
-- Prompt Engineering
-- Retrieval-Augmented Generation (RAG)
-- LangChain
-- AI Agents and Agentic AI
+##
 
 ## Learning Approach
 
-The repository follows a structured, concept-by-concept learning methodology, focusing on understanding the theory, internal architecture, and relationships between the major components of an LLM.
+I follow a concept-by-concept learning approach, starting with fundamental NLP concepts and gradually moving towards advanced LLM architecture.
 
-Each module is maintained as an individual text file for easy reference, revision, and future expansion.
+Each topic is maintained in a separate text file so that the concepts are easy to understand, organize, and revise.
 
 ## Objective
 
-To build a strong understanding of how Large Language Models work internally and establish the technical foundation required to develop real-world applications using Generative AI and modern LLM technologies.
+My goal is to develop a clear understanding of how Large Language Models process information and generate text, and to use this knowledge as a foundation for building practical applications in Generative AI and Artificial Intelligence.
 
+---
 
 **Domain:** Artificial Intelligence | Natural Language Processing | Generative AI
 
