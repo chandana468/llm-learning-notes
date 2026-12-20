@@ -1,0 +1,70 @@
+LLM THEORY - REPEATED GENERATION, FINAL OUTPUT, AND REVISION
+
+1. Why does the model repeat the process?
+A language model usually generates more than one token to produce a complete response. After selecting a token, it adds that token to the sequence and predicts the next one. This continues until generation stops.
+
+2. Repeated generation workflow
+Step 1: Receive the prompt.
+Step 2: Tokenize the prompt.
+Step 3: Convert tokens into token IDs.
+Step 4: Look up token embeddings.
+Step 5: Add or apply positional information.
+Step 6: Process the representations through transformer blocks.
+Step 7: Obtain final contextual hidden states.
+Step 8: Use the LLM head to calculate logits.
+Step 9: Convert logits into probabilities.
+Step 10: Select the next token using a decoding strategy.
+Step 11: Append the selected token to the sequence.
+Step 12: Repeat the prediction process until a stopping condition is reached.
+Step 13: Decode the generated token IDs into readable text.
+
+3. What is detokenization?
+Detokenization is the process of converting generated token IDs back into text. The tokenizer's decoding rules combine token pieces into readable text.
+
+4. What is the final output?
+The final output is the readable sequence produced after token generation stops and the tokens are decoded. It may be an answer, explanation, summary, code, or another form of text.
+
+5. Training versus inference
+Training: The model learns its parameters from data. It commonly compares predictions with target tokens and updates parameters to reduce a loss function.
+Inference: The trained model is used to process a prompt and generate predictions. The model's parameters are generally not updated during ordinary inference.
+
+6. What is a loss function?
+A loss function measures how far the model's predictions are from the training targets. Language models commonly use a cross-entropy-based objective for next-token prediction. Training algorithms use the loss and gradients to update model parameters.
+
+7. Important LLM concepts to remember
+- LLM: A large neural network trained to process and generate language.
+- Prompt: The input provided to the model.
+- Token: A unit created by tokenization.
+- Tokenizer: The component that converts text to tokens and token IDs.
+- Token ID: An integer identifying a token in the vocabulary.
+- Vocabulary: The collection of tokens known to the tokenizer.
+- Embedding: A learned numerical vector for a token.
+- Positional information: Information about token order or location.
+- Transformer: A neural-network architecture based on attention and related layers.
+- Self-attention: A mechanism that combines information across permitted token positions.
+- Contextual representation: A token vector influenced by its context.
+- Logit: An unnormalized score for a possible next token.
+- Softmax: A function that converts logits into probabilities.
+- Decoding: The method used to select the next token.
+- Autoregressive generation: Repeated next-token prediction.
+- Detokenization: Converting generated token IDs back into readable text.
+
+8. Complete workflow to memorize
+INPUT
+  -> TOKENIZATION
+  -> TOKEN IDS
+  -> EMBEDDINGS
+  -> POSITIONAL INFORMATION
+  -> TRANSFORMER BLOCKS
+  -> CONTEXTUAL REPRESENTATIONS
+  -> LLM HEAD
+  -> LOGITS
+  -> PROBABILITIES
+  -> NEXT-TOKEN SELECTION
+  -> APPEND TOKEN
+  -> REPEAT
+  -> DETOKENIZATION
+  -> OUTPUT
+
+9. Final understanding
+An LLM does not usually write an entire response in one operation. In autoregressive generation, it repeatedly predicts and selects the next token using the prompt and previously generated tokens as context. The selected tokens are eventually decoded into readable output.
