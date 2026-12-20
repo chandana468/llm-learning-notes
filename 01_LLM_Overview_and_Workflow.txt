@@ -1,0 +1,49 @@
+LARGE LANGUAGE MODELS (LLMs) - OVERVIEW AND COMPLETE WORKFLOW
+
+1. What is an LLM?
+A Large Language Model (LLM) is an artificial intelligence model trained on large amounts of text and other language data. It learns patterns, relationships, grammar, facts, and structures in language. It can generate text, answer questions, summarize information, translate languages, and assist with reasoning-related tasks.
+
+2. What does "large" mean?
+The word "large" generally refers to the model's size, the amount of training data, and the computational resources used during training. Many LLMs contain millions or billions of learned parameters. A parameter is a numerical value adjusted during training.
+
+3. How does an LLM process text?
+An LLM does not usually process a sentence as humans see it. It converts text into tokens, maps tokens to numerical IDs, converts those IDs into vectors called embeddings, processes the vectors through neural-network layers, and predicts what token should come next.
+
+4. Complete LLM workflow
+Input
+    -> Tokenization
+    -> Token IDs
+    -> Token Embeddings
+    -> Positional Information
+    -> Transformer Blocks
+    -> Contextual Representations
+    -> LLM Head
+    -> Probabilities
+    -> Next-Token Selection
+    -> Repeat
+    -> Final Output
+
+5. Explanation of the workflow
+Input: The user provides a prompt or message.
+Tokenization: The tokenizer divides the text into smaller units called tokens.
+Token IDs: Each token is mapped to an integer from the tokenizer's vocabulary.
+Embeddings: Each token ID is converted into a learned numerical vector.
+Positional information: The model receives information about token order or position.
+Transformer blocks: Neural-network layers process the token representations and model relationships between tokens.
+Contextual representations: The representation of each token is updated using information from its context.
+LLM head: A final layer maps the model's hidden representation to scores for possible next tokens.
+Probabilities: Scores are converted into a probability distribution over the vocabulary.
+Next-token selection: A decoding method selects or samples the next token.
+Repeat: The new token is added to the sequence, and the model predicts again.
+Output: Generation stops when a stopping condition is reached, such as an end-of-sequence token or a length limit.
+
+6. Important point
+The workflow above describes a common autoregressive text-generation process. Different model architectures may use different details. For example, encoder-only models and encoder-decoder models do not all generate text in exactly the same way.
+
+7. Key terms
+Prompt: The input given to a model.
+Vocabulary: The collection of tokens known to a tokenizer.
+Parameter: A learned numerical value inside the model.
+Inference: Using a trained model to make predictions or generate output.
+Training: Adjusting model parameters using data to reduce prediction error.
+Autoregressive generation: Generating a sequence one token at a time, with each new token conditioned on earlier tokens.
