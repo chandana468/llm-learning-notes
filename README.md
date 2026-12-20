@@ -114,7 +114,7 @@ Each topic is maintained in a separate text file so that the concepts are easy t
 
 ## Objective
 
-My goal is to develop a clear understanding of how Large Language Models process information and generate text, and to use this knowledge as a foundation for building practical applications in Generative AI and Artificial Intelligence.
+ To develop a clear understanding of how Large Language Models process information and generate text, and to use this knowledge as a foundation for building practical applications in Generative AI and Artificial Intelligence.
 
 ---
 
