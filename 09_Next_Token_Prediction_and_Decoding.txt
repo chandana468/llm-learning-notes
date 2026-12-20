@@ -1,0 +1,39 @@
+LLM THEORY - NEXT-TOKEN PREDICTION AND DECODING
+
+1. What is next-token prediction?
+Next-token prediction is the process of estimating which token is likely to come next, given the tokens already present in the sequence. It is a central training and generation objective for many autoregressive LLMs.
+
+2. Simple example
+Current text: "The sun rises in the"
+Possible next tokens may include:
+- morning
+- east
+- sky
+
+The model calculates scores and probabilities for candidate tokens. The actual probability distribution depends on the model and context.
+
+3. How is the next token selected?
+A decoding strategy selects a token from the model's output distribution. Common strategies include:
+Greedy decoding: Selects the candidate with the highest probability.
+Sampling: Randomly selects a token according to the probability distribution.
+Top-k sampling: Samples from only the k highest-scoring candidates.
+Top-p sampling: Samples from a candidate set selected by cumulative probability.
+
+4. Is the highest-probability token always selected?
+No. Greedy decoding selects the highest-probability token. Sampling-based methods may select another token, depending on the distribution and sampling settings.
+
+5. What happens after selection?
+The selected token is appended to the existing sequence. The model then uses the updated sequence to predict another token. This process continues until a stopping condition is met.
+
+6. Stopping conditions
+Generation may stop when:
+- An end-of-sequence or end-of-turn token is generated.
+- The configured maximum output length is reached.
+- A system-defined stopping sequence is detected.
+- The application stops generation for another configured reason.
+
+7. Why is this called autoregressive generation?
+It is called autoregressive because each generated token is conditioned on the tokens that came before it. The model generates a sequence step by step.
+
+8. Quality and limitations
+The next-token distribution reflects learned patterns, not guaranteed truth. LLMs can generate incorrect, incomplete, biased, or fabricated information. Important outputs should be checked against reliable evidence.
