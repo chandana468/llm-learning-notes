@@ -1,0 +1,46 @@
+LLM THEORY - LLM HEAD AND PROBABILITIES
+
+1. What is the LLM head?
+The LLM head is the output component that converts the final hidden representation into scores for possible next tokens. In a common language-model design, it is a linear projection from the model's hidden dimension to the vocabulary size.
+
+2. What are logits?
+Logits are raw, unnormalized numerical scores produced for candidate tokens. A higher logit generally indicates a stronger score relative to other candidates, but logits are not probabilities.
+
+3. What is softmax?
+Softmax converts a set of logits into non-negative values that sum to 1. These values form a probability distribution over the model's vocabulary.
+
+Formula:
+P(token_i) = exp(logit_i) / sum_j exp(logit_j)
+
+Here:
+P(token_i) = probability assigned to candidate token i
+logit_i = score for candidate token i
+exp = exponential function
+The denominator is the sum of exponentials of all candidate-token logits.
+
+4. Illustrative example
+Candidate token: "the"       Probability: 0.50
+Candidate token: "a"         Probability: 0.30
+Candidate token: "an"        Probability: 0.20
+
+These values are only an example. A real model's distribution may contain many thousands of candidate tokens.
+
+5. What do probabilities mean?
+They describe the model's relative predicted likelihood for possible next tokens under its current context and decoding setup. They are not a guarantee that a token is correct or factually true.
+
+6. Temperature
+Temperature changes the sharpness of the probability distribution during sampling.
+- Lower temperature generally makes the distribution more concentrated around high-scoring tokens.
+- Higher temperature generally makes the distribution flatter and can increase variation.
+
+Temperature does not add knowledge to the model. Exact behavior depends on the implementation.
+
+7. Other decoding controls
+Top-k sampling limits sampling to the k highest-scoring candidates.
+Top-p sampling selects from a group of candidates whose cumulative probability reaches a chosen threshold.
+Greedy decoding selects the highest-probability token at each step.
+
+8. Important distinction
+Logits are raw scores.
+Softmax probabilities are normalized scores.
+A decoding strategy uses the distribution to choose the next token.
