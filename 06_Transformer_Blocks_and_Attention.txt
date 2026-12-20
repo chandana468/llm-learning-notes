@@ -1,0 +1,52 @@
+LLM THEORY - TRANSFORMER BLOCKS AND ATTENTION
+
+1. What is a Transformer?
+A Transformer is a neural-network architecture designed to process sequences using attention mechanisms and feed-forward neural-network layers. It was introduced in the research paper "Attention Is All You Need" in 2017.
+
+2. What is a Transformer block?
+A transformer block is a group of neural-network operations. A typical block contains:
+- An attention mechanism, often multi-head self-attention.
+- A feed-forward neural network.
+- Residual connections.
+- Layer normalization or a related normalization method.
+
+The exact arrangement differs between architectures.
+
+3. What is self-attention?
+Self-attention allows each token representation to use information from other permitted tokens in the same sequence. It helps the model identify which parts of the context are relevant when processing a token.
+
+4. Query, Key, and Value
+Attention uses three learned projections:
+Query (Q): Represents what information a token is looking for.
+Key (K): Represents information that a token can offer for matching.
+Value (V): Contains information that can be combined based on attention weights.
+
+The model compares queries with keys to calculate attention scores. These scores are normalized and used to combine value vectors.
+
+5. Attention calculation
+A common scaled dot-product attention formula is:
+
+Attention(Q, K, V) = softmax((Q K^T) / sqrt(d_k)) V
+
+Here:
+Q = query matrix
+K = key matrix
+V = value matrix
+K^T = transpose of K
+d_k = dimension of the key vectors
+softmax = function that converts scores into normalized weights
+
+6. Multi-head attention
+Multi-head attention runs several attention operations in parallel. Each head can learn different relationships or patterns. Their outputs are combined and projected to form the result.
+
+7. Causal masking
+In many autoregressive language models, causal masking prevents a token from attending to future tokens. This ensures that next-token prediction uses only the current and previous context, not tokens that have not yet been generated.
+
+8. Feed-forward network
+After attention, a feed-forward network applies learned transformations to each token position. It commonly contains linear layers and a nonlinear activation function.
+
+9. Residual connections and normalization
+Residual connections help information and gradients flow through deep networks by adding a block's input to its transformed output. Normalization helps keep activation values well-behaved during training and inference.
+
+10. Multiple blocks
+A transformer model stacks many transformer blocks. Each block further transforms the token representations and can build more complex contextual patterns.
