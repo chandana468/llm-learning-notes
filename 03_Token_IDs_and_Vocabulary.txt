@@ -1,0 +1,48 @@
+LLM THEORY - TOKEN IDs AND VOCABULARY
+
+1. What are token IDs?
+After text is divided into tokens, each token is mapped to an integer called a token ID. The ID identifies an entry in the tokenizer's vocabulary.
+
+Illustrative example:
+Token: "hello"  -> Token ID: 15496
+Token: "world"  -> Token ID: 995
+
+These numbers are examples only. Actual IDs depend on the tokenizer and model.
+
+2. What is a vocabulary?
+A vocabulary is the collection of tokens supported by a tokenizer. Each vocabulary entry has a corresponding integer ID. The vocabulary may contain words, subwords, punctuation, symbols, byte-related tokens, and special tokens.
+
+3. Why are token IDs needed?
+Neural networks perform calculations on numerical data. Token IDs provide integer references that allow the system to look up the corresponding embedding vectors.
+
+4. Token ID conversion
+Text
+  -> Tokenizer
+  -> Tokens
+  -> Vocabulary lookup
+  -> Token IDs
+
+For example, a tokenizer might convert:
+"AI is useful"
+into a sequence such as:
+[token_id_1, token_id_2, token_id_3]
+
+The actual IDs depend on the tokenizer.
+
+5. Token ID versus embedding
+A token ID is an integer used as an index in an embedding table. An embedding is a vector of learned numbers associated with that token ID.
+
+Example:
+Token ID: 42
+Embedding: [0.12, -0.35, 0.08, 0.91, ...]
+
+The vector shown is only an illustration.
+
+6. Padding and special IDs
+Some systems use special IDs for padding, unknown tokens, beginning or end markers, and other structural purposes. Not every tokenizer uses the same special tokens or ID assignments.
+
+7. Key distinction
+Token = a text unit.
+Token ID = the integer assigned to that token.
+Vocabulary = the set of tokens and their ID mappings.
+Embedding = the numerical vector looked up using the token ID.
