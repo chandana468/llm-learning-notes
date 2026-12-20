@@ -20,7 +20,6 @@ The learning path is built around these 10 topics:
 
 | No. | Topic |
 
-|:---:|---|
 
 | 01 | Introduction to Large Language Models (LLMs)
 
@@ -49,78 +48,44 @@ One of the things I found out is that a Large Language Model does not just read 
 In a language model, text generation goes through a few connected stages.
 
 Here is the full flow:
-
-```text
-
 USER INPUT
-
 v
-
 TOKENIZATION
-
 |
-
 v
-
 TOKEN IDs
-
 v
-
 EMBEDDINGS
-
 |
-
 v
-
 POSITIONAL INFORMATION
-
 |
-
 v
-
 TRANSFORMER BLOCKS
-
 v
-
 CONTEXTUAL REPRESENTATIONS
-
 v
-
 LLM HEAD
-
 |
-
 v
-
 LOGITS & PROBABILITIES
-
 |
-
 v
-
 NEXT-TOKEN SELECTION
-
 |
-
 v
-
 REPEAT PROCESS
-
 |
-
 v
-
 FINAL OUTPUT
 
-```
+
 
 Seeing how these stages fit together is the focus of this repository.
 
 ## How the Repository Is Laid Out
 
 All topics are kept as text files. That way each idea can be studied on its own. Looked at again whenever I need it.
-
-```text
 
 llm-theory-and-fundamentals/
 
@@ -150,7 +115,6 @@ llm-theory-and-fundamentals/
 
 └── 10_Repetition_Output_and_Key_Revision.txt
 
-```
 
 ## Main Ideas Behind the Learning
 
@@ -175,8 +139,6 @@ Across these modules, I look into:
 The theory covered here gives me the base for working with these technologies:
 
 | Technology | Learning Focus |
-
-|---|---|
 
 Python | Implementation and experimentation |
 
@@ -219,8 +181,6 @@ This is part of my journey into Artificial Intelligence and Generative AI.
 I believe that knowing how something works inside is as important as knowing how to use it. That is why I am writing down these ideas step by step, keeping the explanations tidy and building my knowledge from the basics.
 
 This repository will keep growing as I learn, try things out and look into ideas in the LLM world.
-
----
 
 **Learning Focus:** Large Language Models | NLP | Transformers | Generative AI
 
