@@ -22,28 +22,20 @@ The objective is to develop a strong foundation in Natural Language Processing (
 10. Autoregressive Text Generation and Final Output
 
 ## Complete LLM Working Pipeline
-## Complete LLM Working Pipeline
-
-The following diagram illustrates how an autoregressive Large Language Model processes user input and generates a response through a sequence of interconnected stages.
-
-
-flowchart TD
-    A(["User Input"]) --> B["Tokenization"]
-    B --> C["Token IDs"]
-    C --> D["Token Embeddings"]
-    D --> E["Positional Information"]
-    E --> F["Transformer Blocks"]
-    F --> G["Contextual Representations"]
-    G --> H["LLM Head"]
-    H --> I["Logits"]
-    I --> J["Probability Distribution"]
-    J --> K["Next-Token Selection"]
-    K --> L{"Stop Generation?"}
-    L -- "No" --> M["Append New Token"]
-    M --> F
-    L -- "Yes" --> N["Detokenization"]
-    N --> O(["Final Generated Output"])
-
+flowchart
+    A([User Input]) --> B[Tokenization]
+    B --> C[Token IDs]
+    C --> D[Token Embeddings]
+    D --> E[Positional Information]
+    E --> F[Transformer Blocks]
+    F --> G[Contextual Representations]
+    G --> H[LLM Head]
+    H --> I[Logits and Probabilities]
+    I --> J[Next Token Selection]
+    J --> K{Stop Generation?}
+    K -->|No| L[Append New Token]
+    L --> F
+    K -->|Yes| M[Final Generated Output]
 
 **Workflow:** Input → Tokenization → Numerical Representation → Transformer Processing → Probability Calculation → Next-Token Prediction → Repeated Generation → Final Output.
 
