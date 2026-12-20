@@ -1,0 +1,49 @@
+LLM THEORY - INPUT AND TOKENIZATION
+
+1. What is input?
+Input is the text, instruction, question, or conversation supplied to an LLM. It is commonly called a prompt. Examples include:
+- "Explain machine learning."
+- "Write a short email."
+- "Summarize this paragraph."
+
+The model uses the input as context for producing a response.
+
+2. What is tokenization?
+Tokenization is the process of dividing text into smaller units called tokens. A token may represent a complete word, part of a word, punctuation, a space-related pattern, or another text unit. Tokens are not always the same as words.
+
+Example (illustrative only):
+Text: "I love learning AI!"
+Possible tokens: ["I", " love", " learning", " AI", "!"]
+
+The exact tokens depend on the tokenizer used by the model. Different tokenizers may split the same text differently.
+
+3. Why is tokenization required?
+Computers and neural networks operate on numerical representations. Tokenization provides a consistent way to split text into units that can be mapped to numerical IDs.
+
+4. Common tokenization approaches
+Word-level tokenization: Splits text into words. It is easy to understand, but it can struggle with unknown words and large vocabularies.
+Character-level tokenization: Splits text into individual characters. It can represent almost any text but may create long sequences.
+Subword tokenization: Splits words into common smaller units. It balances vocabulary size and the ability to represent unfamiliar words. Many modern language models use subword-based methods.
+
+5. Common tokenizer algorithms
+BPE (Byte Pair Encoding): Builds tokens by repeatedly merging frequent adjacent units.
+WordPiece: Uses subword units selected through a vocabulary-building procedure.
+Unigram: Uses a probabilistic vocabulary model to select a suitable segmentation.
+Byte-level methods: Represent text through byte-based units and can handle a wide range of text.
+
+6. Special tokens
+Tokenizers may use special tokens to mark structure or meaning, such as:
+- Beginning-of-sequence
+- End-of-sequence
+- Unknown token
+- Padding token
+- Separator token
+- Instruction or role markers in chat formats
+
+The exact names and functions vary by model.
+
+7. Important points
+- A token is not necessarily one word.
+- Spaces and punctuation can be part of tokenization.
+- Tokenization is performed by a tokenizer, not by the transformer layers.
+- The tokenizer used at inference must be compatible with the model.
