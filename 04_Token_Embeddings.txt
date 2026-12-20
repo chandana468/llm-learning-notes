@@ -1,0 +1,32 @@
+LLM THEORY - TOKEN EMBEDDINGS
+
+1. What is an embedding?
+An embedding is a list of numerical values, also called a vector, that represents a token in a form a neural network can process. In an LLM, token embeddings are usually learned during training.
+
+2. Why are embeddings required?
+Token IDs are integer labels. They identify tokens but do not directly express semantic relationships. Embeddings provide dense numerical representations that the model can transform and use to learn patterns.
+
+3. Embedding lookup
+A model has an embedding matrix, sometimes called an embedding table. Each row corresponds to a token ID. When a token ID is supplied, the model retrieves the corresponding row.
+
+Conceptual example:
+Token ID: 10
+Embedding vector: [0.20, -0.10, 0.45, 0.70]
+
+The numbers and vector size above are illustrative, not actual model values.
+
+4. Embedding dimensions
+An embedding may contain hundreds or thousands of numerical dimensions, depending on the model. Each dimension is not normally assigned a simple human-readable meaning. The model learns useful combinations of values during training.
+
+5. Semantic relationships
+During training, embeddings can develop patterns that reflect relationships between tokens. Similar or related words may have representations with useful geometric relationships. However, an embedding is not a dictionary definition, and similarity is not guaranteed to match human intuition in every case.
+
+6. Embeddings change during training
+The embedding matrix is generally learned and updated during training through optimization. Once training is complete, the learned values are used during inference. Some systems may also adapt or fine-tune embeddings later.
+
+7. Token embedding versus contextual representation
+A token embedding is the initial learned vector associated with a token ID. A contextual representation is the vector after the model has processed the token together with surrounding context through transformer layers.
+
+8. Summary
+Token ID -> Embedding lookup -> Initial token vector.
+The transformer then processes these vectors to build context-aware representations.
