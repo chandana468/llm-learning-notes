@@ -1,0 +1,35 @@
+LLM THEORY - CONTEXTUAL REPRESENTATIONS
+
+1. What is a contextual representation?
+A contextual representation is a numerical vector for a token after it has been processed using the surrounding sequence context. Its content depends not only on the token itself but also on the other tokens the model can attend to.
+
+2. Why is context important?
+A word can have different meanings in different sentences.
+Example:
+"I deposited money in the bank."
+"We sat beside the river bank."
+
+The word "bank" has different meanings in these sentences. A context-aware model can use surrounding words to build different representations for the same token.
+
+3. How are contextual representations created?
+- The tokenizer converts text into token IDs.
+- The embedding layer converts IDs into vectors.
+- Positional information is included.
+- Transformer blocks apply attention and feed-forward transformations.
+- The resulting hidden states contain information influenced by context.
+
+4. Hidden states
+The vectors produced inside a neural network are often called hidden states. At different layers, hidden states contain different levels of processed information. The final hidden states are commonly passed to the model's output layer for next-token prediction.
+
+5. Context window
+A context window is the amount of token context a model can process in a single input sequence. It is measured in tokens, not necessarily words. The supported context length depends on the model and its configuration.
+
+6. Context limitations
+A model may not have access to the entire conversation or document if it exceeds the context window. Systems may truncate, summarize, or otherwise manage long inputs. A model can also make mistakes even when relevant information is inside its context.
+
+7. Contextual representation versus static embedding
+Static token embedding: The initial vector associated with a token ID.
+Contextual representation: A vector transformed by the model using the sequence context.
+
+8. Summary
+Contextual representations allow the same token to be represented differently depending on how it is used in a sentence or conversation.
