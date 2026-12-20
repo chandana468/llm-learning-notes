@@ -1,0 +1,31 @@
+LLM THEORY - POSITIONAL INFORMATION
+
+1. Why does position matter?
+The order of tokens is important in language. For example:
+"The dog chased the cat."
+"The cat chased the dog."
+The same words appear, but their order changes the meaning.
+
+A transformer needs information about token positions or order so that it can distinguish different arrangements of tokens.
+
+2. What is positional information?
+Positional information represents where tokens occur in a sequence. It is combined with, or otherwise supplied to, token representations so the model can use sequence order.
+
+3. Positional embeddings
+Some transformer models use learned positional embeddings. A position has a vector that is combined with the token embedding. The model learns these position vectors during training.
+
+4. Sinusoidal positional encoding
+The original Transformer paper introduced fixed positional encodings based on sine and cosine functions at different frequencies. These values provide position-related patterns without learning a separate vector for every position.
+
+5. Relative position methods
+Some models use methods that represent the relative distance or relationship between token positions rather than relying only on an absolute position vector.
+
+6. Rotary Position Embedding (RoPE)
+RoPE is a positional method used in many modern transformer models. It applies position-dependent rotations to query and key representations in attention. This helps attention calculations incorporate relative positional relationships.
+
+7. Absolute and relative position
+Absolute position: Represents a token's location in the sequence, such as position 1 or position 5.
+Relative position: Represents how tokens are positioned in relation to one another, such as one token being three positions after another.
+
+8. Important note
+Not every LLM uses the same positional method. The method depends on the model architecture. Position handling can also affect the maximum context length and how a model behaves with long inputs.
