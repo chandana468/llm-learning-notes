@@ -21,7 +21,8 @@ This repository covers the following 10 core topics:
 7. Contextual Representations and Hidden States
 8. LLM Head, Logits and Probability Distribution
 9. Next-Token Prediction and Decoding Strategies
-10. Autoregressive Text Generation and Final Output
+10. Autoregressive Text Generation and Final Output 
+working llm model also included
 
 ## Complete LLM Working Pipeline
 
